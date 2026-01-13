@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AOI Chișinău – Leaflet</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    #map { height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Inițializează harta
+    var map = L.map('map').setView([47.01, 28.86], 12);
+
+    // Strat de bază OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // AOI cu proprietăți cerute
+    var aoi = {
+      "type": "Feature",
+      "properties": {
+        "sector": "Centru",
+        "localitate": "Chișinău",
+        "raion": "Chișinău",
+        "regiune": "Câmpia Moldovei Centrale"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [28.80, 47.02],
+          [28.80, 46.98],
+          [28.92, 46.98],
+          [28.92, 47.02],
+          [28.80, 47.02]
+        ]]
+      }
+    };
+
+    // Adaugă AOI pe hartă cu popup
+    L.geoJSON(aoi, {
+      style: { color: "blue", weight: 2, fillOpacity: 0.3 },
+      onEachFeature: function (feature, layer) {
+        layer.bindPopup(
+          "<b>Sector:</b> " + feature.properties.sector + "<br>" +
+          "<b>Localitate:</b> " + feature.properties.localitate + "<br>" +
+          "<b>Raion:</b> " + feature.properties.raion + "<br>" +
+          "<b>Regiune:</b> " + feature.properties.regiune
+        );
+      }
+    }).addTo(map);
+  </script>
+</body>
+</html>
